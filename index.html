@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Kisukuti Tents – Premium Event Experiences</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1B3A2D;
+  --green-light:#2A5441;
+  --green-pale:#3D7A5A;
+  --gold:#C9A84C;
+  --gold-light:#E8C96A;
+  --gold-pale:#F5E6B8;
+  --burgundy:#7B2D3E;
+  --ivory:#FAF6EF;
+  --ivory2:#F2EDE3;
+  --dark:#0E1F18;
+  --text:#2C1810;
+  --text-mid:#5C4A3A;
+  --white:#FFFFFF;
+  --shadow:0 8px 40px rgba(27,58,45,0.18);
+  --shadow-gold:0 4px 24px rgba(201,168,76,0.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+.cormorant{font-family:'Cormorant Garamond',serif}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--ivory2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* Animations */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.4)}50%{box-shadow:0 0 0 12px rgba(201,168,76,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{0%{transform:scale(0);opacity:1}100%{transform:scale(4);opacity:0}}
+@keyframes tentSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes goldParticle{0%{transform:translateY(0) translateX(0) scale(1);opacity:0.8}100%{transform:translateY(-100vh) translateX(var(--dx,20px)) scale(0.2);opacity:0}}
+@keyframes textReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0% 0 0)}}
+@keyframes countUp{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+@keyframes notifSlide{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes notifOut{from{transform:translateX(0);opacity:1}to{transform:translateX(120%);opacity:0}}
+@keyframes wave{0%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(1.05) scaleY(0.95)}100%{transform:scaleX(1) scaleY(1)}}
+@keyframes checkmark{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+
+.animate-fadeUp{animation:fadeUp 0.7s ease both}
+.animate-slideLeft{animation:slideLeft 0.7s ease both}
+.animate-slideRight{animation:slideRight 0.7s ease both}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:72px;
+  transition:all 0.4s ease;
+}
+.navbar.scrolled{
+  background:rgba(14,31,24,0.97);
+  backdrop-filter:blur(12px);
+  box-shadow:0 2px 24px rgba(0,0,0,0.3);
+}
+.navbar.transparent{background:transparent}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:800;
+  color:var(--gold);letter-spacing:1px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo span{color:var(--white);font-weight:400;font-size:0.9rem;display:block;letter-spacing:3px;font-family:'Inter',sans-serif}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-link{
+  color:var(--ivory);font-size:0.85rem;font-weight:500;
+  padding:8px 16px;border-radius:6px;cursor:pointer;
+  transition:all 0.2s;letter-spacing:0.5px;
+  border:none;background:none;
+}
+.nav-link:hover{color:var(--gold);background:rgba(201,168,76,0.1)}
+.nav-link.active{color:var(--gold)}
+.nav-cta{
+  background:var(--gold);color:var(--dark);
+  padding:10px 22px;border-radius:30px;
+  font-weight:600;font-size:0.85rem;
+  cursor:pointer;border:none;
+  transition:all 0.3s;letter-spacing:0.5px;
+}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:var(--shadow-gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--ivory);border-radius:2px;transition:all 0.3s}
+
+/* HERO */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--dark) 0%,var(--green) 50%,#0A2218 100%);
+}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;width:4px;height:4px;
+  background:var(--gold);border-radius:50%;
+  animation:goldParticle var(--dur,8s) var(--delay,0s) infinite ease-out;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-tent-bg{
+  position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);
+  width:700px;height:400px;opacity:0.08;
+  animation:tentSway 6s ease-in-out infinite;
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:0 24px;max-width:900px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  color:var(--gold);font-size:0.8rem;letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:28px;
+  animation:fadeIn 1s ease 0.3s both;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:40px;height:1px;background:var(--gold);opacity:0.6}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:800;line-height:1.05;
+  color:var(--white);margin-bottom:12px;
+  animation:fadeUp 1s ease 0.5s both;
+}
+.hero-title .gold{
+  color:transparent;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  animation:shimmer 3s linear infinite, fadeUp 1s ease 0.5s both;
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  color:rgba(250,246,239,0.75);
+  font-style:italic;margin-bottom:48px;
+  animation:fadeUp 1s ease 0.7s both;
+}
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 1s ease 0.9s both;
+}
+.btn-primary{
+  background:var(--gold);color:var(--dark);
+  padding:16px 40px;border-radius:50px;
+  font-weight:700;font-size:1rem;
+  cursor:pointer;border:none;
+  transition:all 0.3s;letter-spacing:0.5px;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,0.2);
+  transform:translateX(-100%);
+  transition:transform 0.4s;
+}
+.btn-primary:hover::after{transform:translateX(0)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,0.5)}
+.btn-outline{
+  background:transparent;color:var(--ivory);
+  padding:15px 40px;border-radius:50px;
+  font-weight:600;font-size:1rem;
+  cursor:pointer;border:2px solid rgba(250,246,239,0.4);
+  transition:all 0.3s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(250,246,239,0.5);font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
+  animation:float 2s ease-in-out infinite;
+}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent)}
+
+/* SECTIONS */
+.section{padding:100px 48px}
+.section-eyebrow{
+  font-size:0.75rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);font-weight:800;
+  color:var(--green);line-height:1.15;
+}
+.section-title.light{color:var(--ivory)}
+.section-lead{
+  font-size:1.05rem;color:var(--text-mid);max-width:600px;line-height:1.8;margin-top:16px;
+}
+
+/* STATS BAR */
+.stats-bar{
+  background:var(--green);
+  padding:60px 48px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+}
+.stat-item{
+  text-align:center;padding:32px 24px;
+  position:relative;
+}
+.stat-item::after{
+  content:'';position:absolute;right:0;top:20%;bottom:20%;
+  width:1px;background:rgba(201,168,76,0.2);
+}
+.stat-item:last-child::after{display:none}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:800;color:var(--gold);
+  line-height:1;
+}
+.stat-label{color:rgba(250,246,239,0.65);font-size:0.85rem;letter-spacing:1px;margin-top:8px}
+
+/* SERVICES */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  margin-top:64px;
+}
+.service-card{
+  background:var(--white);border-radius:20px;
+  overflow:hidden;position:relative;
+  transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  cursor:pointer;box-shadow:0 4px 20px rgba(27,58,45,0.08);
+  border:1px solid rgba(201,168,76,0.1);
+}
+.service-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(27,58,45,0.2);
+  border-color:rgba(201,168,76,0.3);
+}
+.service-img{
+  width:100%;height:220px;object-fit:cover;
+  background:var(--green);display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.service-img-inner{
+  width:100%;height:100%;
+  transition:transform 0.6s ease;
+}
+.service-card:hover .service-img-inner{transform:scale(1.08)}
+.service-badge{
+  position:absolute;top:16px;right:16px;
+  background:var(--gold);color:var(--dark);
+  font-size:0.7rem;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:0.5px;
+}
+.service-body{padding:28px}
+.service-icon{font-size:2rem;margin-bottom:12px}
+.service-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;font-weight:700;color:var(--green);margin-bottom:8px;
+}
+.service-desc{font-size:0.9rem;color:var(--text-mid);line-height:1.7;margin-bottom:20px}
+.service-price{
+  display:flex;align-items:baseline;gap:4px;margin-bottom:20px;
+}
+.price-from{font-size:0.75rem;color:var(--text-mid)}
+.price-amount{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:800;color:var(--green);
+}
+.price-unit{font-size:0.8rem;color:var(--text-mid)}
+.service-features{list-style:none;margin-bottom:24px}
+.service-features li{
+  font-size:0.85rem;color:var(--text-mid);padding:5px 0;
+  display:flex;align-items:center;gap:8px;
+}
+.service-features li::before{content:'✓';color:var(--gold);font-weight:700}
+.btn-book{
+  width:100%;background:var(--green);color:var(--ivory);
+  padding:13px;border-radius:12px;border:none;
+  font-weight:600;font-size:0.9rem;cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-book:hover{background:var(--green-light);transform:none}
+
+/* GALLERY */
+.gallery-section{background:var(--dark);padding:100px 48px}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(3,200px);
+  gap:12px;margin-top:64px;
+}
+.gallery-item{
+  overflow:hidden;border-radius:12px;position:relative;cursor:pointer;
+}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:span 2}
+.gallery-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.5s ease;
+}
+.gallery-item:hover .gallery-img{transform:scale(1.1)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(27,58,45,0.8),transparent);
+  opacity:0;transition:opacity 0.3s;
+  display:flex;align-items:flex-end;padding:16px;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-label{color:var(--ivory);font-size:0.85rem;font-weight:600}
+
+/* BOOKING */
+.booking-section{background:var(--ivory2);padding:100px 48px}
+.booking-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;margin-top:64px}
+.booking-info-card{
+  background:var(--green);border-radius:24px;padding:48px;
+  position:sticky;top:100px;
+}
+.booking-info-card h3{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  color:var(--gold);margin-bottom:8px;
+}
+.booking-info-card p{color:rgba(250,246,239,0.7);line-height:1.8;font-size:0.95rem;margin-bottom:32px}
+.booking-steps{list-style:none}
+.booking-step{
+  display:flex;gap:16px;margin-bottom:20px;
+  color:rgba(250,246,239,0.85);font-size:0.9rem;
+}
+.step-num{
+  width:28px;height:28px;min-width:28px;border-radius:50%;
+  background:var(--gold);color:var(--dark);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.8rem;flex-shrink:0;margin-top:2px;
+}
+.booking-form{
+  background:var(--white);border-radius:24px;padding:48px;
+  box-shadow:var(--shadow);
+}
+.form-title{
+  font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green);
+  margin-bottom:8px;
+}
+.form-sub{color:var(--text-mid);font-size:0.9rem;margin-bottom:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:20px}
+.form-label{
+  display:block;font-size:0.8rem;font-weight:600;
+  color:var(--green);letter-spacing:0.5px;margin-bottom:8px;text-transform:uppercase;
+}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:14px 18px;border-radius:12px;
+  border:2px solid rgba(27,58,45,0.1);
+  font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--text);
+  background:var(--ivory);
+  transition:all 0.2s;outline:none;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--gold);background:var(--white);
+  box-shadow:0 0 0 4px rgba(201,168,76,0.1);
+}
+.form-textarea{resize:vertical;min-height:100px}
+.price-summary{
+  background:var(--green);color:var(--ivory);
+  border-radius:16px;padding:20px 24px;margin:20px 0;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.price-summary-label{font-size:0.85rem;opacity:0.8}
+.price-summary-amount{
+  font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:var(--gold);
+}
+.btn-pay{
+  width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--dark);padding:18px;border-radius:16px;border:none;
+  font-weight:700;font-size:1.05rem;cursor:pointer;
+  transition:all 0.3s;position:relative;overflow:hidden;
+  animation:pulse 2.5s infinite;letter-spacing:0.5px;
+}
+.btn-pay:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,0.5)}
+.btn-pay:disabled{opacity:0.6;cursor:not-allowed;animation:none}
+
+/* PAYMENT MODAL */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(14,31,24,0.85);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;animation:fadeIn 0.3s ease;
+}
+.modal{
+  background:var(--white);border-radius:28px;
+  padding:48px;max-width:480px;width:100%;
+  position:relative;animation:fadeUp 0.4s ease;
+}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  background:rgba(27,58,45,0.08);border:none;
+  width:36px;height:36px;border-radius:50%;cursor:pointer;
+  font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s;
+}
+.modal-close:hover{background:rgba(201,168,76,0.15)}
+.modal-title{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  color:var(--green);margin-bottom:8px;
+}
+.modal-sub{color:var(--text-mid);font-size:0.9rem;margin-bottom:28px}
+.payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.pay-method{
+  border:2px solid rgba(27,58,45,0.1);border-radius:12px;
+  padding:12px;text-align:center;cursor:pointer;
+  transition:all 0.2s;
+}
+.pay-method.selected{border-color:var(--gold);background:rgba(201,168,76,0.08)}
+.pay-method:hover{border-color:var(--gold-light)}
+.pay-method-icon{font-size:1.6rem;margin-bottom:4px}
+.pay-method-label{font-size:0.7rem;font-weight:600;color:var(--green);letter-spacing:0.5px}
+.mpesa-info{
+  background:rgba(39,174,96,0.08);border:1px solid rgba(39,174,96,0.2);
+  border-radius:12px;padding:16px;margin-bottom:20px;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.mpesa-icon{font-size:1.5rem}
+.mpesa-text{font-size:0.85rem;color:var(--text-mid);line-height:1.6}
+.mpesa-text strong{color:var(--green)}
+.processing{
+  text-align:center;padding:40px;
+}
+.spinner{
+  width:56px;height:56px;border:4px solid rgba(201,168,76,0.2);
+  border-top-color:var(--gold);border-radius:50%;
+  animation:spin 0.8s linear infinite;margin:0 auto 20px;
+}
+.success-icon{
+  width:80px;height:80px;background:rgba(39,174,96,0.1);
+  border-radius:50%;margin:0 auto 24px;
+  display:flex;align-items:center;justify-content:center;
+}
+.checkmark{width:40px;height:40px}
+.checkmark-path{
+  stroke:#27AE60;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:60;stroke-dashoffset:60;
+  animation:checkmark 0.6s ease 0.2s both;
+}
+
+/* NOTIFICATION */
+.notification{
+  position:fixed;top:90px;right:24px;z-index:3000;
+  background:var(--white);border-radius:16px;
+  padding:20px 24px;max-width:340px;
+  box-shadow:0 8px 40px rgba(27,58,45,0.2);
+  border-left:4px solid var(--gold);
+  display:flex;align-items:flex-start;gap:14px;
+  animation:notifSlide 0.4s cubic-bezier(0.175,0.885,0.32,1.275) both;
+}
+.notification.out{animation:notifOut 0.3s ease both}
+.notif-icon{font-size:1.6rem;flex-shrink:0}
+.notif-title{font-weight:700;color:var(--green);font-size:0.95rem;margin-bottom:4px}
+.notif-msg{font-size:0.82rem;color:var(--text-mid);line-height:1.5}
+
+/* AUTH */
+.auth-section{background:var(--white);padding:100px 48px;min-height:100vh;display:flex;align-items:center}
+.auth-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1100px;margin:0 auto;width:100%}
+.auth-brand h2{
+  font-family:'Playfair Display',serif;font-size:3rem;font-weight:800;
+  color:var(--green);line-height:1.1;margin-bottom:20px;
+}
+.auth-brand p{color:var(--text-mid);font-size:1.05rem;line-height:1.8}
+.auth-features{list-style:none;margin-top:32px}
+.auth-feature{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;color:var(--text-mid);font-size:0.9rem;
+  border-bottom:1px solid rgba(27,58,45,0.06);
+}
+.auth-feature:last-child{border-bottom:none}
+.auth-feature-icon{
+  width:36px;height:36px;background:var(--gold-pale);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.auth-card{
+  background:var(--ivory);border-radius:28px;padding:48px;
+  box-shadow:var(--shadow);
+}
+.auth-tabs{display:flex;gap:0;margin-bottom:32px;border-radius:12px;overflow:hidden;background:rgba(27,58,45,0.06)}
+.auth-tab{
+  flex:1;padding:13px;border:none;background:none;
+  font-weight:600;font-size:0.9rem;cursor:pointer;
+  transition:all 0.3s;color:var(--text-mid);
+}
+.auth-tab.active{background:var(--green);color:var(--ivory)}
+.social-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.social-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px;border-radius:12px;border:2px solid rgba(27,58,45,0.1);
+  background:var(--white);font-size:0.85rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;color:var(--text);
+}
+.social-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.05)}
+.divider{
+  display:flex;align-items:center;gap:12px;
+  color:var(--text-mid);font-size:0.8rem;margin-bottom:24px;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(27,58,45,0.1)}
+
+/* SUPPORT / CHAT */
+.support-section{background:var(--ivory2);padding:100px 48px}
+.support-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;margin-top:64px}
+.support-options{display:flex;flex-direction:column;gap:16px}
+.support-opt{
+  background:var(--white);border-radius:16px;padding:24px;
+  display:flex;align-items:flex-start;gap:16px;
+  border:2px solid transparent;cursor:pointer;
+  transition:all 0.3s;box-shadow:0 2px 12px rgba(27,58,45,0.06);
+}
+.support-opt:hover,.support-opt.active{border-color:var(--gold);box-shadow:var(--shadow-gold)}
+.support-opt-icon{
+  width:48px;height:48px;background:var(--gold-pale);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;
+}
+.support-opt-title{font-weight:700;color:var(--green);margin-bottom:4px;font-size:1rem}
+.support-opt-desc{font-size:0.83rem;color:var(--text-mid);line-height:1.6}
+.chat-window{
+  background:var(--white);border-radius:20px;
+  display:flex;flex-direction:column;height:520px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.chat-header{
+  background:var(--green);padding:20px 24px;
+  display:flex;align-items:center;gap:14px;
+}
+.chat-avatar{
+  width:42px;height:42px;background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.chat-header-info h4{color:var(--ivory);font-size:0.95rem;font-weight:600}
+.chat-header-info p{color:rgba(250,246,239,0.6);font-size:0.78rem}
+.online-dot{width:8px;height:8px;background:#27AE60;border-radius:50%;margin-left:auto;box-shadow:0 0 0 2px rgba(39,174,96,0.3);animation:pulse 2s infinite}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.chat-message{max-width:80%;animation:fadeUp 0.3s ease}
+.chat-message.bot{align-self:flex-start}
+.chat-message.user{align-self:flex-end}
+.msg-bubble{
+  padding:12px 16px;border-radius:18px;font-size:0.88rem;line-height:1.6;
+}
+.bot .msg-bubble{background:var(--ivory2);color:var(--text);border-bottom-left-radius:4px}
+.user .msg-bubble{background:var(--green);color:var(--ivory);border-bottom-right-radius:4px}
+.msg-time{font-size:0.7rem;color:var(--text-mid);margin-top:4px;padding:0 4px}
+.user .msg-time{text-align:right}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:12px 16px;background:var(--ivory2);border-radius:18px;border-bottom-left-radius:4px;width:fit-content}
+.typing-dot{width:7px;height:7px;background:var(--text-mid);border-radius:50%;animation:float 1.2s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+.chat-input-row{
+  border-top:1px solid rgba(27,58,45,0.08);padding:16px;
+  display:flex;gap:10px;
+}
+.chat-input{
+  flex:1;border:2px solid rgba(27,58,45,0.1);border-radius:12px;
+  padding:11px 16px;font-family:'Inter',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.2s;background:var(--ivory);
+}
+.chat-input:focus{border-color:var(--gold)}
+.chat-send{
+  width:44px;height:44px;background:var(--gold);border:none;border-radius:12px;
+  cursor:pointer;font-size:1.1rem;transition:all 0.2s;display:flex;align-items:center;justify-content:center;
+}
+.chat-send:hover{background:var(--gold-light);transform:scale(1.05)}
+
+/* FOOTER */
+.footer{background:var(--dark);padding:80px 48px 40px;color:rgba(250,246,239,0.7)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gold);margin-bottom:16px}
+.footer-tagline{font-size:0.9rem;line-height:1.7;margin-bottom:24px}
+.social-links{display:flex;gap:10px}
+.social-link{
+  width:36px;height:36px;background:rgba(201,168,76,0.1);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:0.9rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.social-link:hover{background:var(--gold);color:var(--dark)}
+.footer-heading{color:var(--ivory);font-weight:700;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.footer-links{list-style:none}
+.footer-link{padding:6px 0;font-size:0.88rem;cursor:pointer;transition:color 0.2s}
+.footer-link:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid rgba(201,168,76,0.1);padding-top:32px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.82rem;
+}
+.footer-bottom a{color:var(--gold);text-decoration:none}
+
+/* ABOUT */
+.about-section{padding:100px 48px}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-images{position:relative;height:560px}
+.about-img-main{
+  width:75%;height:420px;border-radius:20px;object-fit:cover;
+  position:absolute;bottom:0;left:0;
+  box-shadow:0 20px 60px rgba(27,58,45,0.25);
+  background:var(--green);
+}
+.about-img-accent{
+  width:55%;height:280px;border-radius:16px;object-fit:cover;
+  position:absolute;top:0;right:0;
+  box-shadow:0 12px 40px rgba(27,58,45,0.2);
+  background:var(--green-light);
+  border:4px solid var(--ivory);
+}
+.gold-tag{
+  position:absolute;bottom:60px;right:-20px;
+  background:var(--gold);color:var(--dark);
+  padding:20px 24px;border-radius:16px;font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:800;line-height:1.2;
+  box-shadow:var(--shadow-gold);z-index:2;
+}
+.gold-tag span{font-family:'Inter',sans-serif;font-size:0.75rem;font-weight:600;display:block;letter-spacing:1px;opacity:0.8}
+.about-content p{color:var(--text-mid);line-height:1.85;margin-bottom:16px;font-size:1rem}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.value-item{
+  background:var(--ivory2);border-radius:14px;padding:20px;
+  border-left:3px solid var(--gold);
+}
+.value-icon{font-size:1.5rem;margin-bottom:8px}
+.value-title{font-weight:700;color:var(--green);font-size:0.9rem;margin-bottom:4px}
+.value-desc{font-size:0.82rem;color:var(--text-mid);line-height:1.6}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--green);padding:100px 48px}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.testimonial-card{
+  background:rgba(255,255,255,0.07);border-radius:20px;
+  padding:32px;border:1px solid rgba(201,168,76,0.15);
+  transition:all 0.3s;
+}
+.testimonial-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-4px)}
+.stars{color:var(--gold);font-size:0.9rem;margin-bottom:16px;letter-spacing:2px}
+.testimonial-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.05rem;color:rgba(250,246,239,0.85);line-height:1.8;margin-bottom:24px;
+}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.author-avatar{
+  width:44px;height:44px;border-radius:50%;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:var(--dark);font-size:0.9rem;flex-shrink:0;
+}
+.author-name{font-weight:700;color:var(--ivory);font-size:0.9rem}
+.author-event{font-size:0.78rem;color:rgba(201,168,76,0.8);margin-top:2px}
+
+/* Visible section animations */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.25,0.46,0.45,0.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* Responsive */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .booking-layout{grid-template-columns:1fr}
+  .about-layout{grid-template-columns:1fr}
+  .about-images{height:300px;margin-bottom:40px}
+  .testimonial-grid{grid-template-columns:repeat(2,1fr)}
+  .auth-layout{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .navbar{padding:0 24px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .section{padding:60px 24px}
+  .booking-section,.gallery-section,.testimonials-section,.support-section,.auth-section,.about-section{padding:60px 24px}
+  .stats-bar{padding:40px 24px;grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .gallery-item.tall,.gallery-item.wide{grid-row:span 1;grid-column:span 1}
+  .testimonial-grid{grid-template-columns:1fr}
+  .support-layout{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .auth-layout{gap:40px}
+  .about-images{height:260px}
+}
+
+/* Mobile nav */
+.mobile-menu{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(14,31,24,0.98);backdrop-filter:blur(16px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  animation:fadeIn 0.3s ease;
+}
+.mobile-nav-link{
+  color:var(--ivory);font-size:1.4rem;font-family:'Playfair Display',serif;
+  padding:16px 40px;border:none;background:none;cursor:pointer;
+  transition:color 0.2s;
+}
+.mobile-nav-link:hover{color:var(--gold)}
+.mobile-close{
+  position:absolute;top:24px;right:24px;
+  color:var(--ivory);font-size:1.5rem;background:none;border:none;cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ─── DATA ───────────────────────────────────────────────
+// ─── BACKEND API CONNECTION ────────────────────────────────
+// Change this if your backend runs on a different host/port.
+const API_BASE = 'http://localhost:5000';
+
+async function apiCall(path, method = 'GET', body = null, token = null) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const opts = { method, headers, credentials: 'include' };
+  if (body) opts.body = JSON.stringify(body);
+
+  let res;
+  try {
+    res = await fetch(API_BASE + path, opts);
+  } catch (err) {
+    throw new Error('Cannot reach the server. Is the backend running at ' + API_BASE + '?');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed (HTTP ${res.status})`);
+  }
+  return data;
+}
+
+const SERVICES = [
+  {
+    id:'wedding', icon:'💒', name:'Wedding Ceremonies',
+    badge:'Most Popular',
+    desc:'Transform your special day into an unforgettable outdoor celebration with our exquisite wedding tent setups featuring cultural décor.',
+    price:'45,000', unit:'/setup',
+    img:'1.jpeg',
+    features:['Bridal pagoda tent','Red carpet aisle & white runway','Gold/crystal couple\'s table','Chair covers & sashes','Cultural basket decorations']
+  },
+  {
+    id:'birthday', icon:'🎂', name:'Birthday Celebrations',
+    badge:'Fan Favourite',
+    desc:'Make every birthday milestone magical with vibrant, themed tent setups that create the perfect party atmosphere.',
+    price:'18,000', unit:'/day',
+    img:'8.jpeg',
+    features:['Colourful themed tent','Round banquet tables','Crystal glassware','Gold centrepieces','Balloon décor']
+  },
+  {
+    id:'meeting', icon:'🤝', name:'Official Meetings & Conferences',
+    badge:'Professional',
+    desc:'Host your corporate events, board meetings, and official ceremonies in a structured, professional outdoor setting.',
+    price:'22,000', unit:'/day',
+    img:'14.jpeg',
+    features:['Executive tent canopy','Conference chair arrangement','PA system support','Premium table linen','Air & ground flags']
+  },
+  {
+    id:'dinner', icon:'🍽️', name:'Outdoor Dinner Events',
+    badge:'Premium',
+    desc:'Create a sophisticated al-fresco dining experience with elegant table setups, ambient décor, and premium tableware.',
+    price:'35,000', unit:'/setup',
+    img:'9.jpeg',
+    features:['Gold drape tent','Premium gold chairs','Crystal & gold glassware','Pampas grass centrepieces','Floral arrangements']
+  },
+  {
+    id:'traditional', icon:'🪢', name:'Traditional Ceremonies',
+    badge:'Cultural',
+    desc:'Honour your heritage with tent setups that blend traditional African aesthetics — perfect for Ruracio, Nthoki & Ngaasya, and dowry ceremonies.',
+    price:'30,000', unit:'/setup',
+    img:'18.jpeg',
+    features:['Wicker & tribal motifs','African gourd centrepieces','Kente fabric table runners','Woven seagrass placemats','Chiavari gold chairs']
+  },
+  {
+    id:'custom', icon:'✨', name:'Custom Events',
+    badge:'Bespoke',
+    desc:'Have a unique occasion in mind? Our team works with you to design a completely personalised tent experience from scratch.',
+    price:'25,000', unit:'+ (from)',
+    img:'13.jpeg',
+    features:['Any colour scheme','Fully bespoke design','Dedicated event planner','Site visit included','Flexible packages']
+  }
+];
+
+const GALLERY_ITEMS = [
+  {img:'1.jpeg', label:'Bridal Pagoda Tent', tall:true},
+  {img:'2.jpeg', label:'Ceremony Aisle'},
+  {img:'3.jpeg', label:'Tent Row Setup'},
+  {img:'6.jpeg', label:'Couple\'s Table', tall:true},
+  {img:'5.jpeg', label:'Nthoki & Ngaasya Ceremony'},
+  {img:'8.jpeg', label:'Banquet Dining'},
+  {img:'9.jpeg', label:'Gold Chair Setup', wide:true},
+  {img:'10.jpeg', label:'Outdoor Dining Tent'},
+  {img:'13.jpeg', label:'African-Themed Setup'},
+  {img:'18.jpeg', label:'Traditional Table'},
+  {img:'19.jpeg', label:'Crystal Couple Table'},
+];
+
+const TESTIMONIALS = [
+  {name:'Agostinah M.',event:'Nthoki & Ngaasya Ceremony',text:'Kisukuti Tents brought our traditional ceremony to life. Every detail — from the basket decorations to the couple\'s crystal table — was absolutely perfect. Our guests couldn\'t stop talking about it!',stars:5,initials:'AM'},
+  {name:'Robert K.',event:'Wedding Reception',text:'The pagoda tent they set up was beyond what we imagined. The red carpet, the gold furniture, the lush drapery — pure elegance. A flawless experience from booking to the last chair.',stars:5,initials:'RK'},
+  {name:'Mercy N.',event:'Corporate Meeting',text:'We hosted a 200-person board meeting outdoors and it felt world-class. The canopy, seating arrangement, and PA setup were all professional and on time. Highly recommend!',stars:5,initials:'MN'},
+  {name:'James W.',event:'Birthday Celebration',text:'My wife\'s 40th birthday was extraordinary! The gold glassware and floral centrepieces created such a warm, festive atmosphere. Kisukuti delivered beyond expectations.',stars:5,initials:'JW'},
+  {name:'Grace A.',event:'Outdoor Dinner',text:'The pampas grass centrepieces and gold drape tent for our dinner event were simply stunning. Every guest was impressed by the sophisticated yet relaxed outdoor feel.',stars:5,initials:'GA'},
+  {name:'Peter M.',event:'Traditional Ceremony',text:'Our Ruracio ceremony was held with so much dignity and style. The African-themed decor, wicker centrepieces, and kente runners made it truly authentic and memorable.',stars:5,initials:'PM'},
+];
+
+const CHAT_INITIAL = [
+  {id:1, role:'bot', text:'👋 Hello! Welcome to Kisukuti Tents support. How can I help you today?', time:'Now'},
+  {id:2, role:'bot', text:'You can ask me about pricing, availability, packages, or anything else about our services.', time:'Now'},
+];
+
+const QUICK_REPLIES = ['Check availability','Pricing info','What\'s included?','Contact manager'];
+
+// ─── HOOKS ──────────────────────────────────────────────
+function useScrolled(){
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(()=>{
+    const h=()=>setScrolled(window.scrollY>60);
+    window.addEventListener('scroll',h);
+    return ()=>window.removeEventListener('scroll',h);
+  },[]);
+  return scrolled;
+}
+
+function useReveal(){
+  useEffect(()=>{
+    const els=document.querySelectorAll('.reveal');
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+    },{threshold:0.12});
+    els.forEach(el=>obs.observe(el));
+    return ()=>obs.disconnect();
+  });
+}
+
+// ─── PARTICLES ──────────────────────────────────────────
+function Particles(){
+  const particles = Array.from({length:20},(_,i)=>({
+    id:i,
+    left:`${Math.random()*100}%`,
+    size:Math.random()*4+2,
+    dur:`${Math.random()*8+6}s`,
+    delay:`${Math.random()*8}s`,
+    dx:`${(Math.random()-0.5)*80}px`,
+    opacity:Math.random()*0.5+0.2,
+  }));
+  return(
+    <div className="hero-particles">
+      {particles.map(p=>(
+        <div key={p.id} className="particle" style={{
+          left:p.left, bottom:'-10px',
+          width:p.size+'px', height:p.size+'px',
+          '--dur':p.dur, '--delay':p.delay, '--dx':p.dx,
+          opacity:p.opacity,
+        }}/>
+      ))}
+    </div>
+  );
+}
+
+// ─── NOTIFICATION ────────────────────────────────────────
+function Notification({notif, onClose}){
+  const [out, setOut]=useState(false);
+  useEffect(()=>{
+    const t=setTimeout(()=>{setOut(true);setTimeout(onClose,300)},4500);
+    return()=>clearTimeout(t);
+  },[onClose]);
+  return(
+    <div className={`notification${out?' out':''}`}>
+      <div className="notif-icon">{notif.icon}</div>
+      <div><div className="notif-title">{notif.title}</div><div className="notif-msg">{notif.msg}</div></div>
+    </div>
+  );
+}
+
+// ─── PAYMENT MODAL ───────────────────────────────────────
+function PaymentModal({booking, service, onClose, onSuccess}){
+  const [method, setMethod]=useState('mpesa');
+  const [phone, setPhone]=useState('');
+  const [step, setStep]=useState('select'); // select | processing | success | error
+  const [errorMsg, setErrorMsg]=useState('');
+  const [bankInfo, setBankInfo]=useState(null);
+  const pollRef = useRef(null);
+
+  useEffect(() => () => { if (pollRef.current) clearInterval(pollRef.current); }, []);
+
+  const pollPaymentStatus = (paymentId) => {
+    let attempts = 0;
+    pollRef.current = setInterval(async () => {
+      attempts++;
+      try {
+        const res = await apiCall(`/api/payments/${paymentId}/status`, 'GET');
+        if (res.data.status === 'completed') {
+          clearInterval(pollRef.current);
+          setStep('success');
+          setTimeout(() => { onSuccess(); onClose(); }, 2500);
+        } else if (res.data.status === 'failed') {
+          clearInterval(pollRef.current);
+          setErrorMsg(res.data.failureReason || 'Payment failed. Please try again.');
+          setStep('error');
+        }
+        // else still pending — keep polling
+      } catch (err) {
+        // network hiccup — keep trying until attempts run out
+      }
+      if (attempts >= 40) { // ~2 minutes at 3s intervals
+        clearInterval(pollRef.current);
+        setErrorMsg('Payment timed out. If money left your account, contact support with your booking reference.');
+        setStep('error');
+      }
+    }, 3000);
+  };
+
+  const handlePay = async () => {
+    if (!booking) { setErrorMsg('No booking found — please go back and create a booking first.'); setStep('error'); return; }
+    if (method === 'mpesa' && !phone) { alert('Please enter your M-Pesa number'); return; }
+
+    setStep('processing');
+    try {
+      const res = await apiCall('/api/payments/initiate', 'POST', {
+        bookingId: booking.id,
+        phone: method === 'mpesa' ? phone : (phone || '0700000000'),
+        method,
+      });
+
+      if (method === 'mpesa') {
+        // Real STK push sent — poll until the customer enters their PIN
+        pollPaymentStatus(res.data.paymentId);
+      } else if (method === 'bank') {
+        setBankInfo(res.data.bankDetails);
+        setStep('success'); // Bank transfer: show instructions immediately, no polling needed
+      } else {
+        setErrorMsg('Card payments are not yet available. Please use M-Pesa or bank transfer.');
+        setStep('error');
+      }
+    } catch (err) {
+      setErrorMsg(err.message);
+      setStep('error');
+    }
+  };
+
+  return(
+    <div className="modal-overlay" onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
+      <div className="modal">
+        <button className="modal-close" onClick={onClose}>✕</button>
+        {step==='select'&&<>
+          <div className="modal-title">Complete Booking</div>
+          <div className="modal-sub">Secure your {service?.name} package</div>
+          <div style={{background:'rgba(27,58,45,0.05)',borderRadius:14,padding:'14px 18px',marginBottom:20,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+            <span style={{fontSize:'0.9rem',color:'var(--text-mid)'}}>Amount Due</span>
+            <span style={{fontFamily:'Playfair Display,serif',fontSize:'1.5rem',fontWeight:800,color:'var(--green)'}}>KES {service?.price}</span>
+          </div>
+          <div style={{fontWeight:700,color:'var(--green)',fontSize:'0.82rem',letterSpacing:1,textTransform:'uppercase',marginBottom:12}}>Choose Payment Method</div>
+          <div className="payment-methods">
+            {[{id:'mpesa',icon:'📱',label:'M-Pesa'},{id:'card',icon:'💳',label:'Card'},{id:'bank',icon:'🏦',label:'Bank Transfer'}].map(m=>(
+              <div key={m.id} className={`pay-method${method===m.id?' selected':''}`} onClick={()=>setMethod(m.id)}>
+                <div className="pay-method-icon">{m.icon}</div>
+                <div className="pay-method-label">{m.label}</div>
+              </div>
+            ))}
+          </div>
+          {method==='mpesa'&&<>
+            <div className="mpesa-info">
+              <div className="mpesa-icon">📲</div>
+              <div className="mpesa-text">Enter your <strong>Safaricom M-Pesa</strong> number. You'll receive an STK push prompt on your phone to authorise the payment.</div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">M-Pesa Number</label>
+              <input className="form-input" placeholder="07XX XXX XXX" value={phone} onChange={e=>setPhone(e.target.value)} style={{letterSpacing:1}}/>
+            </div>
+          </>}
+          {method==='card'&&<div className="form-group">
+            <label className="form-label">Card Number</label>
+            <input className="form-input" placeholder="1234 5678 9012 3456"/>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginTop:12}}>
+              <input className="form-input" placeholder="MM / YY"/>
+              <input className="form-input" placeholder="CVV"/>
+            </div>
+          </div>}
+          {method==='bank'&&<div className="mpesa-info">
+            <div className="mpesa-icon">🏦</div>
+            <div className="mpesa-text"><strong>Account:</strong> Kisukuti Tents Ltd<br/><strong>Bank:</strong> Equity Bank Kenya<br/><strong>Acc No:</strong> 0203XXXXXXXXX<br/>Reference your event date.</div>
+          </div>}
+          <button className="btn-pay" onClick={handlePay}>🔒 Pay KES {service?.price} Securely</button>
+          <p style={{textAlign:'center',fontSize:'0.76rem',color:'var(--text-mid)',marginTop:12}}>🛡️ Secured by 256-bit SSL encryption</p>
+        </>}
+        {step==='processing'&&<div className="processing">
+          <div className="spinner"/>
+          <div style={{fontFamily:'Playfair Display,serif',fontSize:'1.3rem',fontWeight:700,color:'var(--green)',marginBottom:8}}>
+            {method==='mpesa' ? 'Check Your Phone…' : 'Processing…'}
+          </div>
+          <p style={{fontSize:'0.9rem',color:'var(--text-mid)'}}>
+            {method==='mpesa'
+              ? 'An M-Pesa prompt has been sent to your phone. Enter your PIN to complete the payment. This page will update automatically.'
+              : 'Setting up your payment…'}
+          </p>
+        </div>}
+        {step==='success'&&<div className="processing">
+          <div className="success-icon">
+            <svg className="checkmark" viewBox="0 0 52 52">
+              <path className="checkmark-path" d="M14 26 L22 34 L38 18"/>
+            </svg>
+          </div>
+          <div style={{fontFamily:'Playfair Display,serif',fontSize:'1.5rem',fontWeight:800,color:'var(--green)',marginBottom:8}}>
+            {bankInfo ? 'Bank Transfer Details' : 'Payment Successful! 🎉'}
+          </div>
+          {bankInfo ? (
+            <div style={{textAlign:'left',background:'rgba(27,58,45,0.05)',borderRadius:12,padding:18,fontSize:'0.85rem',color:'var(--text)',lineHeight:1.8}}>
+              <strong>Bank:</strong> {bankInfo.bank}<br/>
+              <strong>Account Name:</strong> {bankInfo.account}<br/>
+              <strong>Account No:</strong> {bankInfo.accountNo}<br/>
+              <strong>Reference:</strong> {bankInfo.reference}<br/>
+              <p style={{marginTop:10,color:'var(--text-mid)'}}>Your booking will be confirmed once we receive and verify your transfer. Keep your reference number for support.</p>
+            </div>
+          ) : (
+            <>
+              <p style={{fontSize:'0.9rem',color:'var(--text-mid)',marginBottom:20}}>Your booking for <strong>{service?.name}</strong> has been confirmed. A receipt has been sent to your M-Pesa and email.</p>
+              <div style={{background:'rgba(39,174,96,0.08)',borderRadius:12,padding:'12px 20px',fontSize:'0.82rem',color:'var(--text-mid)'}}>
+                📧 Confirmation email sent · 📱 SMS receipt sent
+              </div>
+            </>
+          )}
+        </div>}
+        {step==='error'&&<div className="processing">
+          <div style={{width:80,height:80,background:'rgba(192,57,43,0.1)',borderRadius:'50%',margin:'0 auto 24px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'2rem'}}>⚠️</div>
+          <div style={{fontFamily:'Playfair Display,serif',fontSize:'1.4rem',fontWeight:800,color:'#c0392b',marginBottom:8}}>Payment Issue</div>
+          <p style={{fontSize:'0.9rem',color:'var(--text-mid)',marginBottom:20}}>{errorMsg}</p>
+          <button className="btn-pay" onClick={()=>setStep('select')}>Try Again</button>
+        </div>}
+      </div>
+    </div>
+  );
+}
+
+// ─── CHAT SUPPORT ────────────────────────────────────────
+function ChatWindow(){
+  const [messages, setMessages]=useState(CHAT_INITIAL);
+  const [input, setInput]=useState('');
+  const [typing, setTyping]=useState(false);
+  const bottomRef=useRef(null);
+
+  useEffect(()=>bottomRef.current?.scrollIntoView({behavior:'smooth'}),[messages,typing]);
+
+  const BOT_REPLIES={
+    'check availability':'We\'re available year-round! Popular dates book fast — especially December, Easter, and long weekends. Share your date below and we\'ll confirm within 1 hour. 📅',
+    'pricing info':'Our packages start from KES 18,000 for birthdays, KES 22,000 for corporate, KES 30,000 for traditional ceremonies, and KES 45,000 for full wedding setups. Custom packages available!',
+    "what's included?":'All packages include tents, chairs, tables, linen, and basic décor. Premium packages add crystal glassware, gold furniture, carpet, and themed centrepieces. We handle setup and teardown!',
+    'contact manager':'Connecting you with our manager now! You can also reach us directly: 📞 0746 990 200 or 0118 252 523. Office hours: Mon–Sat 8am–6pm.',
+  };
+
+  const getReply=(msg)=>{
+    const lower=msg.toLowerCase();
+    for(const[k,v] of Object.entries(BOT_REPLIES)){
+      if(lower.includes(k.split(' ')[0])||k===lower)return v;
+    }
+    return 'Thank you for your message! Our team will respond shortly. For urgent inquiries call 📞 0746 990 200. Is there anything else I can help with? 😊';
+  };
+
+  const send=(text=input)=>{
+    if(!text.trim())return;
+    const userMsg={id:Date.now(),role:'user',text:text.trim(),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
+    setMessages(m=>[...m,userMsg]);
+    setInput('');
+    setTyping(true);
+    setTimeout(()=>{
+      setTyping(false);
+      setMessages(m=>[...m,{id:Date.now()+1,role:'bot',text:getReply(text),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}]);
+    },1600+Math.random()*800);
+  };
+
+  return(
+    <div className="chat-window">
+      <div className="chat-header">
+        <div className="chat-avatar">👨‍💼</div>
+        <div className="chat-header-info">
+          <h4>Kisukuti Support</h4>
+          <p>Typically replies in minutes</p>
+        </div>
+        <div className="online-dot"/>
+      </div>
+      <div className="chat-messages">
+        {messages.map(m=>(
+          <div key={m.id} className={`chat-message ${m.role}`}>
+            <div className="msg-bubble">{m.text}</div>
+            <div className="msg-time">{m.time}</div>
+          </div>
+        ))}
+        {typing&&(
+          <div className="chat-message bot">
+            <div className="typing-indicator">
+              <div className="typing-dot"/><div className="typing-dot"/><div className="typing-dot"/>
+            </div>
+          </div>
+        )}
+        <div ref={bottomRef}/>
+      </div>
+      <div style={{padding:'8px 16px',display:'flex',gap:6,flexWrap:'wrap',borderTop:'1px solid rgba(27,58,45,0.06)'}}>
+        {QUICK_REPLIES.map(r=>(
+          <button key={r} onClick={()=>send(r)} style={{background:'rgba(27,58,45,0.06)',border:'1px solid rgba(27,58,45,0.1)',borderRadius:20,padding:'5px 12px',fontSize:'0.78rem',cursor:'pointer',color:'var(--green)',transition:'all 0.2s',fontFamily:'Inter,sans-serif'}}
+            onMouseOver={e=>{e.target.style.background='rgba(201,168,76,0.15)';e.target.style.borderColor='var(--gold)'}}
+            onMouseOut={e=>{e.target.style.background='rgba(27,58,45,0.06)';e.target.style.borderColor='rgba(27,58,45,0.1)'}}>
+            {r}
+          </button>
+        ))}
+      </div>
+      <div className="chat-input-row">
+        <input className="chat-input" placeholder="Type your message…" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()}/>
+        <button className="chat-send" onClick={()=>send()}>➤</button>
+      </div>
+    </div>
+  );
+}
+
+// ─── PAGES ──────────────────────────────────────────────
+function HomePage({setPage, setSelectedService, showNotif}){
+  useReveal();
+  return(
+    <>
+      {/* HERO */}
+      <section className="hero">
+        <Particles/>
+        <div className="hero-overlay"/>
+        <svg className="hero-tent-bg" viewBox="0 0 700 400" fill="white">
+          <path d="M350 20 L650 300 L50 300 Z"/>
+          <path d="M350 20 L580 300 L570 300 L350 40 L130 300 L120 300 Z" fill="rgba(255,255,255,0.3)"/>
+        </svg>
+        <div className="hero-content">
+          <div className="hero-eyebrow">Kitui County, Kenya</div>
+          <h1 className="hero-title">
+            Kisukuti<br/>
+            <span className="gold">Tents</span>
+          </h1>
+          <p className="hero-subtitle">Premium outdoor event experiences — where every occasion becomes a masterpiece</p>
+          <div className="hero-btns">
+            <button className="btn-primary" onClick={()=>setPage('booking')}>Book Your Event</button>
+            <button className="btn-outline" onClick={()=>setPage('services')}>Explore Services</button>
+          </div>
+        </div>
+        <div className="hero-scroll">
+          <div className="scroll-line"/>
+          Scroll
+        </div>
+      </section>
+
+      {/* STATS */}
+      <div className="stats-bar">
+        {[{n:'500+',l:'Events Completed'},{n:'8+',l:'Years Experience'},{n:'50km',l:'Service Radius'},{n:'4.9★',l:'Average Rating'}].map((s,i)=>(
+          <div key={i} className="stat-item reveal" style={{transitionDelay:`${i*0.1}s`}}>
+            <div className="stat-num">{s.n}</div>
+            <div className="stat-label">{s.l}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* ABOUT SNIPPET */}
+      <section className="about-section">
+        <div className="about-layout">
+          <div className="about-images reveal">
+            <img className="about-img-main" src="3.jpeg" alt="Kisukuti tent setup" style={{background:'linear-gradient(135deg,var(--green),var(--green-light))'}}/>
+            <img className="about-img-accent" src="6.jpeg" alt="Crystal table setup" style={{background:'linear-gradient(135deg,var(--green-light),var(--green-pale))'}}/>
+            <div className="gold-tag">500+<span>Events Hosted</span></div>
+          </div>
+          <div className="about-content reveal">
+            <div className="section-eyebrow">Who We Are</div>
+            <h2 className="section-title" style={{marginBottom:24}}>Crafting Unforgettable Moments Since 2016</h2>
+            <p>Kisukuti Tents is Kitui County's premier event tent company, bringing luxury outdoor experiences to weddings, traditional ceremonies, corporate events, birthdays, and private celebrations.</p>
+            <p>We blend the warmth of African heritage with contemporary elegance — from woven basket motifs on our pagoda tents to crystal-and-gold couple's tables that catch the sunlight on the red laterite soil of Kenya's heartland.</p>
+            <div className="about-values">
+              {[
+                {icon:'🌿',title:'Sustainable Setup',desc:'Eco-conscious materials & responsible practices'},
+                {icon:'⏱️',title:'Always On Time',desc:'We arrive early so you never have to worry'},
+                {icon:'🎨',title:'Custom Themes',desc:'Every event is designed from scratch'},
+                {icon:'🤝',title:'Full Support',desc:'Dedicated team from booking to teardown'},
+              ].map((v,i)=>(
+                <div key={i} className="value-item reveal" style={{transitionDelay:`${i*0.1}s`}}>
+                  <div className="value-icon">{v.icon}</div>
+                  <div className="value-title">{v.title}</div>
+                  <div className="value-desc">{v.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES PREVIEW */}
+      <section className="section" style={{background:'var(--ivory2)'}}>
+        <div className="section-eyebrow reveal">What We Offer</div>
+        <h2 className="section-title reveal">Our Signature Packages</h2>
+        <p className="section-lead reveal">From intimate birthdays to grand weddings — we have the perfect tent experience for every occasion.</p>
+        <div className="services-grid">
+          {SERVICES.slice(0,3).map((s,i)=>(
+            <div key={s.id} className="service-card reveal" style={{transitionDelay:`${i*0.1}s`}}>
+              <div className="service-img">
+                <img className="service-img-inner" src={s.img} alt={s.name} style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+                <div className="service-badge">{s.badge}</div>
+              </div>
+              <div className="service-body">
+                <div className="service-icon">{s.icon}</div>
+                <div className="service-name">{s.name}</div>
+                <div className="service-desc">{s.desc}</div>
+                <div className="service-price">
+                  <span className="price-from">from KES </span>
+                  <span className="price-amount">{s.price}</span>
+                  <span className="price-unit">{s.unit}</span>
+                </div>
+                <button className="btn-book" onClick={()=>{setSelectedService(s);setPage('booking')}}>Book Now</button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{textAlign:'center',marginTop:40}}>
+          <button className="btn-primary" onClick={()=>setPage('services')} style={{background:'var(--green)',color:'var(--ivory)'}}>View All Services →</button>
+        </div>
+      </section>
+
+      {/* GALLERY PREVIEW */}
+      <section className="gallery-section">
+        <div className="section-eyebrow" style={{color:'rgba(201,168,76,0.8)'}}><span style={{background:'var(--gold)',width:30,height:1,display:'inline-block',marginRight:12}}/>Our Work</div>
+        <h2 className="section-title light reveal">A Glimpse Into Our World</h2>
+        <div className="gallery-grid" style={{marginTop:40}}>
+          {GALLERY_ITEMS.slice(0,8).map((g,i)=>(
+            <div key={i} className={`gallery-item${g.tall?' tall':''}${g.wide?' wide':''} reveal`} style={{transitionDelay:`${i*0.06}s`}}>
+              <img className="gallery-img" src={g.img} alt={g.label}/>
+              <div className="gallery-overlay"><span className="gallery-label">{g.label}</span></div>
+            </div>
+          ))}
+        </div>
+        <div style={{textAlign:'center',marginTop:40}}>
+          <button className="btn-outline" onClick={()=>setPage('gallery')}>View Full Gallery →</button>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="testimonials-section">
+        <div className="section-eyebrow" style={{color:'rgba(201,168,76,0.8)'}}><span style={{background:'var(--gold)',width:30,height:1,display:'inline-block',marginRight:12}}/>Happy Clients</div>
+        <h2 className="section-title light reveal">What Our Guests Say</h2>
+        <div className="testimonial-grid">
+          {TESTIMONIALS.map((t,i)=>(
+            <div key={i} className="testimonial-card reveal" style={{transitionDelay:`${i*0.1}s`}}>
+              <div className="stars">{'★'.repeat(t.stars)}</div>
+              <div className="testimonial-text">"{t.text}"</div>
+              <div className="testimonial-author">
+                <div className="author-avatar">{t.initials}</div>
+                <div><div className="author-name">{t.name}</div><div className="author-event">{t.event}</div></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ServicesPage({setPage, setSelectedService}){
+  useReveal();
+  return(
+    <section className="section" style={{paddingTop:120}}>
+      <div className="section-eyebrow reveal">Our Packages</div>
+      <h2 className="section-title reveal">All Services & Pricing</h2>
+      <p className="section-lead reveal">Transparent pricing, no hidden fees. Each package can be customised to fit your vision and budget.</p>
+      <div className="services-grid" style={{marginTop:48}}>
+        {SERVICES.map((s,i)=>(
+          <div key={s.id} className="service-card reveal" style={{transitionDelay:`${i*0.08}s`}}>
+            <div className="service-img">
+              <img className="service-img-inner" src={s.img} alt={s.name} style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+              <div className="service-badge">{s.badge}</div>
+            </div>
+            <div className="service-body">
+              <div className="service-icon">{s.icon}</div>
+              <div className="service-name">{s.name}</div>
+              <div className="service-desc">{s.desc}</div>
+              <div className="service-price">
+                <span className="price-from">from KES </span>
+                <span className="price-amount">{s.price}</span>
+                <span className="price-unit">{s.unit}</span>
+              </div>
+              <ul className="service-features">{s.features.map((f,j)=><li key={j}>{f}</li>)}</ul>
+              <button className="btn-book" onClick={()=>{setSelectedService(s);setPage('booking')}}>Book This Package</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{background:'var(--green)',borderRadius:24,padding:48,marginTop:64,textAlign:'center'}}>
+        <div style={{fontFamily:'Playfair Display,serif',fontSize:'1.8rem',fontWeight:800,color:'var(--gold)',marginBottom:12}}>Need Something Unique?</div>
+        <p style={{color:'rgba(250,246,239,0.75)',marginBottom:24,maxWidth:500,margin:'0 auto 24px'}}>Our team will visit your site, understand your vision, and craft a fully bespoke tent experience just for you.</p>
+        <button className="btn-primary" onClick={()=>setPage('support')}>Talk to Our Team</button>
+      </div>
+    </section>
+  );
+}
+
+function GalleryPage(){
+  useReveal();
+  const all=[
+    {img:'1.jpeg',label:'Bridal Pagoda Tent',cat:'Wedding'},
+    {img:'2.jpeg',label:'Red Carpet Aisle',cat:'Wedding'},
+    {img:'3.jpeg',label:'Multi-Tent Setup',cat:'Wedding'},
+    {img:'5.jpeg',label:'Nthoki & Ngaasya',cat:'Traditional'},
+    {img:'6.jpeg',label:'Crystal Couple Table',cat:'Wedding'},
+    {img:'7.jpeg',label:'Gold Crystal Glass',cat:'Detail'},
+    {img:'8.jpeg',label:'Banquet Tables',cat:'Birthday'},
+    {img:'9.jpeg',label:'Blue & Gold Setup',cat:'Dinner'},
+    {img:'10.jpeg',label:'Gold Drape Tent',cat:'Dinner'},
+    {img:'11.jpeg',label:'Pampas Grass Decor',cat:'Dinner'},
+    {img:'12.jpeg',label:'Outdoor Dining',cat:'Dinner'},
+    {img:'13.jpeg',label:'African Theme',cat:'Traditional'},
+    {img:'14.jpeg',label:'Conference Setup',cat:'Corporate'},
+    {img:'15.jpeg',label:'Gold Throne Chairs',cat:'Wedding'},
+    {img:'16.jpeg',label:'Crystal Table View',cat:'Wedding'},
+    {img:'17.jpeg',label:'Ceremony View',cat:'Wedding'},
+    {img:'18.jpeg',label:'Traditional Table',cat:'Traditional'},
+    {img:'19.jpeg',label:'VIP Tent',cat:'Wedding'},
+  ];
+  const [filter,setFilter]=useState('All');
+  const cats=['All','Wedding','Traditional','Birthday','Dinner','Corporate','Detail'];
+  const filtered=filter==='All'?all:all.filter(g=>g.cat===filter);
+
+  return(
+    <section className="gallery-section" style={{paddingTop:120,minHeight:'100vh'}}>
+      <div className="section-eyebrow" style={{color:'rgba(201,168,76,0.8)'}}><span style={{background:'var(--gold)',width:30,height:1,display:'inline-block',marginRight:12}}/>Portfolio</div>
+      <h2 className="section-title light reveal">Our Full Gallery</h2>
+      <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:32,marginBottom:48}}>
+        {cats.map(c=>(
+          <button key={c} onClick={()=>setFilter(c)} style={{
+            padding:'9px 20px',borderRadius:30,border:'2px solid',
+            borderColor:filter===c?'var(--gold)':'rgba(201,168,76,0.2)',
+            background:filter===c?'var(--gold)':'transparent',
+            color:filter===c?'var(--dark)':'rgba(250,246,239,0.7)',
+            cursor:'pointer',fontWeight:600,fontSize:'0.83rem',transition:'all 0.2s',fontFamily:'Inter,sans-serif',
+          }}>{c}</button>
+        ))}
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))',gap:16}}>
+        {filtered.map((g,i)=>(
+          <div key={i} className="gallery-item reveal" style={{height:240,transitionDelay:`${(i%6)*0.07}s`}}>
+            <img className="gallery-img" src={g.img} alt={g.label}/>
+            <div className="gallery-overlay">
+              <div>
+                <div className="gallery-label">{g.label}</div>
+                <div style={{fontSize:'0.72rem',color:'var(--gold)',marginTop:2}}>{g.cat}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function BookingPage({selectedService, setSelectedService, showNotif}){
+  useReveal();
+  const [form, setForm]=useState({
+    name:'', email:'', phone:'', date:'', service:selectedService?.id||'', guests:'', venue:'', notes:'',
+  });
+  const [showModal, setShowModal]=useState(false);
+  const [booking, setBooking]=useState(null);     // real booking returned by the backend
+  const [submitting, setSubmitting]=useState(false);
+  const [submitError, setSubmitError]=useState('');
+  const current=SERVICES.find(s=>s.id===form.service)||selectedService||SERVICES[0];
+  
+  const handleChange=e=>setForm({...form,[e.target.name]:e.target.value});
+
+  const handleSubmit=async()=>{
+    if(!form.name||!form.phone||!form.date||!form.service){
+      alert('Please fill in all required fields');return;
+    }
+    setSubmitError('');
+    setSubmitting(true);
+    try {
+      const res = await apiCall('/api/bookings', 'POST', {
+        name: form.name,
+        email: form.email || undefined,
+        phone: form.phone,
+        service: form.service,
+        eventDate: form.date,
+        guests: form.guests || undefined,
+        venue: form.venue || undefined,
+        notes: form.notes || undefined,
+      });
+      setBooking(res.data);       // contains real id, bookingRef, amount from the server
+      setShowModal(true);
+    } catch (err) {
+      setSubmitError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return(
+    <>
+      <section className="booking-section" style={{paddingTop:120}}>
+        <div className="section-eyebrow reveal">Reserve Your Date</div>
+        <h2 className="section-title reveal">Book Your Experience</h2>
+        <p className="section-lead reveal">Fill in your details below and complete your booking in minutes. We confirm within 2 hours.</p>
+        <div className="booking-layout">
+          <div className="booking-info-card reveal">
+            <h3>How Booking Works</h3>
+            <p>Our simple 4-step process gets your event confirmed quickly and securely.</p>
+            <ol className="booking-steps">
+              {['Fill in your event details & preferred date','Choose your service package','Pay securely via M-Pesa, card, or bank transfer','Receive instant confirmation & our team calls you'].map((s,i)=>(
+                <li key={i} className="booking-step">
+                  <div className="step-num">{i+1}</div>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+            <div style={{marginTop:32,padding:'20px',background:'rgba(201,168,76,0.1)',borderRadius:14,borderLeft:'3px solid var(--gold)'}}>
+              <div style={{color:'var(--gold)',fontWeight:700,fontSize:'0.85rem',marginBottom:8}}>📞 Prefer to call?</div>
+              <div style={{color:'rgba(250,246,239,0.8)',fontSize:'0.9rem',lineHeight:1.7}}>0746 990 200<br/>0118 252 523<br/><span style={{fontSize:'0.78rem',opacity:0.7}}>Mon–Sat · 8am–6pm</span></div>
+            </div>
+          </div>
+
+          <div className="booking-form reveal reveal-delay-1">
+            <div className="form-title">Event Details</div>
+            <div className="form-sub">All fields marked * are required</div>
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Full Name *</label>
+                <input className="form-input" name="name" value={form.name} onChange={handleChange} placeholder="Your full name"/>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Phone Number *</label>
+                <input className="form-input" name="phone" value={form.phone} onChange={handleChange} placeholder="07XX XXX XXX"/>
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Email Address</label>
+              <input className="form-input" name="email" value={form.email} onChange={handleChange} placeholder="your@email.com" type="email"/>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Event Date *</label>
+                <input className="form-input" name="date" value={form.date} onChange={handleChange} type="date"/>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Expected Guests</label>
+                <select className="form-select" name="guests" value={form.guests} onChange={handleChange}>
+                  <option value="">Select range</option>
+                  <option>Under 50</option><option>50 – 100</option>
+                  <option>100 – 200</option><option>200 – 500</option><option>500+</option>
+                </select>
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Service Package *</label>
+              <select className="form-select" name="service" value={form.service} onChange={e=>{handleChange(e);setSelectedService(SERVICES.find(s=>s.id===e.target.value))}}>
+                <option value="">Choose a package</option>
+                {SERVICES.map(s=><option key={s.id} value={s.id}>{s.name} — KES {s.price}</option>)}
+              </select>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Venue / Location</label>
+              <input className="form-input" name="venue" value={form.venue} onChange={handleChange} placeholder="Town, village, or GPS coordinates"/>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Special Requests</label>
+              <textarea className="form-textarea" name="notes" value={form.notes} onChange={handleChange} placeholder="Colour theme, special additions, accessibility needs…"/>
+            </div>
+            {current&&<div className="price-summary">
+              <div><div className="price-summary-label">Selected Package</div><div style={{color:'var(--ivory)',fontWeight:600,fontSize:'0.9rem',marginTop:4}}>{current.name}</div></div>
+              <div style={{textAlign:'right'}}><div className="price-summary-label">Starting From</div><div className="price-summary-amount">KES {current.price}</div></div>
+            </div>}
+            <button className="btn-pay" onClick={handleSubmit} disabled={submitting}>
+              {submitting ? '⏳ Creating booking…' : '🔒 Proceed to Payment'}
+            </button>
+            {submitError && <p style={{textAlign:'center',fontSize:'0.82rem',color:'#c0392b',marginTop:10,fontWeight:600}}>⚠️ {submitError}</p>}
+            <p style={{textAlign:'center',fontSize:'0.78rem',color:'var(--text-mid)',marginTop:14}}>You won't be charged until you confirm on the next screen.</p>
+          </div>
+        </div>
+      </section>
+      {showModal&&<PaymentModal booking={booking} service={current} onClose={()=>setShowModal(false)} onSuccess={()=>showNotif({icon:'🎉',title:'Booking Confirmed!',msg:`Your ${current.name} booking has been confirmed. We'll call you within 2 hours.`})}/>}
+    </>
+  );
+}
+
+function AuthPage(){
+  useReveal();
+  const [tab, setTab]=useState('login');
+  const [form, setForm]=useState({name:'',email:'',password:'',confirm:''});
+  const [loading, setLoading]=useState(false);
+  const [done, setDone]=useState(false);
+  const handle=e=>setForm({...form,[e.target.name]:e.target.value});
+  const submit=()=>{
+    setLoading(true);
+    setTimeout(()=>{setLoading(false);setDone(true)},2000);
+  };
+
+  return(
+    <section className="auth-section">
+      <div className="auth-layout">
+        <div className="auth-brand reveal">
+          <div className="section-eyebrow">Client Portal</div>
+          <h2>Your Events,<br/>All in One Place</h2>
+          <p>Sign in or create your Kisukuti account to manage your bookings, track payments, and communicate directly with our team.</p>
+          <ul className="auth-features">
+            {['View & manage your bookings','Track payment status','Chat with our event team','Get exclusive returning-client offers','Download booking receipts'].map((f,i)=>(
+              <li key={i} className="auth-feature">
+                <div className="auth-feature-icon">✓</div>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="auth-card reveal reveal-delay-1">
+          {!done?<>
+            <div className="auth-tabs">
+              <button className={`auth-tab${tab==='login'?' active':''}`} onClick={()=>setTab('login')}>Sign In</button>
+              <button className={`auth-tab${tab==='register'?' active':''}`} onClick={()=>setTab('register')}>Create Account</button>
+            </div>
+            <div className="social-btns">
+              <button className="social-btn">🇬 Google</button>
+              <button className="social-btn">📘 Facebook</button>
+            </div>
+            <div className="divider">or with email</div>
+            {tab==='register'&&<div className="form-group">
+              <label className="form-label">Full Name</label>
+              <input className="form-input" name="name" value={form.name} onChange={handle} placeholder="Your full name"/>
+            </div>}
+            <div className="form-group">
+              <label className="form-label">Email Address</label>
+              <input className="form-input" name="email" type="email" value={form.email} onChange={handle} placeholder="you@email.com"/>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Password</label>
+              <input className="form-input" name="password" type="password" value={form.password} onChange={handle} placeholder="••••••••"/>
+            </div>
+            {tab==='register'&&<div className="form-group">
+              <label className="form-label">Confirm Password</label>
+              <input className="form-input" name="confirm" type="password" value={form.confirm} onChange={handle} placeholder="••••••••"/>
+            </div>}
+            {tab==='login'&&<div style={{textAlign:'right',marginBottom:20,marginTop:-8}}>
+              <span style={{fontSize:'0.82rem',color:'var(--gold)',cursor:'pointer'}}>Forgot password?</span>
+            </div>}
+            <button className="btn-pay" onClick={submit} disabled={loading}>
+              {loading?'Please wait…':tab==='login'?'Sign In to My Account':'Create My Account'}
+            </button>
+          </>:<div style={{textAlign:'center',padding:'20px 0'}}>
+            <div className="success-icon" style={{margin:'0 auto 20px'}}>
+              <svg className="checkmark" viewBox="0 0 52 52">
+                <path className="checkmark-path" d="M14 26 L22 34 L38 18"/>
+              </svg>
+            </div>
+            <div style={{fontFamily:'Playfair Display,serif',fontSize:'1.5rem',fontWeight:800,color:'var(--green)',marginBottom:8}}>{tab==='login'?'Welcome Back!':'Account Created!'}</div>
+            <p style={{color:'var(--text-mid)',fontSize:'0.9rem'}}>You're now signed in to your Kisukuti client portal.</p>
+          </div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SupportPage(){
+  useReveal();
+  const [activeOpt, setActiveOpt]=useState('chat');
+  return(
+    <section className="support-section" style={{paddingTop:120}}>
+      <div className="section-eyebrow reveal">We're Here for You</div>
+      <h2 className="section-title reveal">Support & Contact</h2>
+      <p className="section-lead reveal">Reach our team through any channel — we respond quickly and personally.</p>
+      <div className="support-layout">
+        <div className="support-options reveal">
+          {[
+            {id:'chat',icon:'💬',title:'Live Chat',desc:'Chat with our support team right now. Typical response under 2 minutes during business hours.'},
+            {id:'call',icon:'📞',title:'Call Us Directly',desc:'Speak to our event manager. Available Mon–Sat 8am–6pm at 0746 990 200 / 0118 252 523.'},
+            {id:'email',icon:'📧',title:'Send an Email',desc:'Detailed inquiries, quotation requests, or feedback — we reply within 4 hours on working days.'},
+            {id:'visit',icon:'📍',title:'Visit Our Office',desc:'Located at Kitui Town, near Kalundu. We welcome site visits and in-person consultations.'},
+          ].map(o=>(
+            <div key={o.id} className={`support-opt${activeOpt===o.id?' active':''}`} onClick={()=>setActiveOpt(o.id)}>
+              <div className="support-opt-icon">{o.icon}</div>
+              <div>
+                <div className="support-opt-title">{o.title}</div>
+                <div className="support-opt-desc">{o.desc}</div>
+              </div>
+            </div>
+          ))}
+          <div style={{background:'var(--green)',borderRadius:16,padding:24,marginTop:8}}>
+            <div style={{color:'var(--gold)',fontWeight:700,fontSize:'0.85rem',marginBottom:12}}>Business Hours</div>
+            {[['Monday – Friday','8:00 AM – 6:00 PM'],['Saturday','8:00 AM – 4:00 PM'],['Sunday','By appointment']].map(([d,t],i)=>(
+              <div key={i} style={{display:'flex',justifyContent:'space-between',color:'rgba(250,246,239,0.8)',fontSize:'0.85rem',padding:'6px 0',borderBottom:i<2?'1px solid rgba(201,168,76,0.1)':'none'}}>
+                <span>{d}</span><span style={{color:'var(--gold)'}}>{t}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="reveal reveal-delay-1">
+          {activeOpt==='chat'&&<ChatWindow/>}
+          {activeOpt==='call'&&<div className="booking-form" style={{padding:48}}>
+            <div className="form-title">Call Us</div>
+            <div className="form-sub">Our friendly team is ready to help</div>
+            <div style={{display:'flex',flexDirection:'column',gap:16,marginTop:24}}>
+              {[{num:'0746 990 200',name:'Main Office Line'},{num:'0118 252 523',name:'Event Manager'}].map((c,i)=>(
+                <div key={i} style={{background:'var(--ivory2)',borderRadius:16,padding:24,display:'flex',alignItems:'center',gap:16}}>
+                  <div style={{width:56,height:56,background:'var(--gold-pale)',borderRadius:14,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.5rem',flexShrink:0}}>📞</div>
+                  <div>
+                    <div style={{fontWeight:700,color:'var(--green)',fontSize:'1.1rem'}}>{c.num}</div>
+                    <div style={{fontSize:'0.82rem',color:'var(--text-mid)',marginTop:4}}>{c.name}</div>
+                  </div>
+                  <a href={`tel:${c.num.replace(/\s/g,'')}`} style={{marginLeft:'auto',background:'var(--green)',color:'var(--ivory)',padding:'10px 20px',borderRadius:10,fontSize:'0.85rem',fontWeight:600,textDecoration:'none'}}>Call Now</a>
+                </div>
+              ))}
+            </div>
+          </div>}
+          {activeOpt==='email'&&<div className="booking-form">
+            <div className="form-title">Send a Message</div>
+            <div className="form-sub">We'll reply within 4 hours</div>
+            <div style={{marginTop:24}}>
+              <div className="form-group"><label className="form-label">Your Name</label><input className="form-input" placeholder="Full name"/></div>
+              <div className="form-group"><label className="form-label">Email Address</label><input className="form-input" type="email" placeholder="you@email.com"/></div>
+              <div className="form-group"><label className="form-label">Subject</label><input className="form-input" placeholder="What's this about?"/></div>
+              <div className="form-group"><label className="form-label">Message</label><textarea className="form-textarea" style={{minHeight:120}} placeholder="Tell us how we can help you…"/></div>
+              <button className="btn-primary" style={{width:'100%',padding:15}}>Send Message →</button>
+            </div>
+          </div>}
+          {activeOpt==='visit'&&<div className="booking-form">
+            <div className="form-title">Find Us</div>
+            <div className="form-sub">Kitui Town, near Kalundu</div>
+            <div style={{background:'var(--green)',borderRadius:16,height:280,marginTop:24,display:'flex',alignItems:'center',justifyContent:'center',position:'relative',overflow:'hidden'}}>
+              <div style={{textAlign:'center',color:'var(--ivory)'}}>
+                <div style={{fontSize:'3rem',marginBottom:12}}>📍</div>
+                <div style={{fontFamily:'Playfair Display,serif',fontSize:'1.2rem',fontWeight:700,color:'var(--gold)'}}>Kisukuti Tents HQ</div>
+                <div style={{fontSize:'0.9rem',opacity:0.75,marginTop:8}}>Kitui Town · Near Kalundu · Kitui County</div>
+                <a href="https://maps.google.com/?q=Kitui+Town+Kenya" target="_blank" rel="noopener noreferrer" style={{display:'inline-block',marginTop:20,background:'var(--gold)',color:'var(--dark)',padding:'10px 24px',borderRadius:10,fontWeight:600,fontSize:'0.85rem',textDecoration:'none'}}>Open in Maps</a>
+              </div>
+            </div>
+          </div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── MAIN APP ────────────────────────────────────────────
+function App(){
+  const [page, setPage]=useState('home');
+  const [selectedService, setSelectedService]=useState(null);
+  const [scrolled, setScrolled]=useState(false);
+  const [mobileOpen, setMobileOpen]=useState(false);
+  const [notif, setNotif]=useState(null);
+
+  useEffect(()=>{
+    const h=()=>setScrolled(window.scrollY>60);
+    window.addEventListener('scroll',h);
+    return()=>window.removeEventListener('scroll',h);
+  },[]);
+
+  const navigate=(p)=>{setPage(p);setMobileOpen(false);window.scrollTo({top:0,behavior:'smooth'})};
+  const showNotif=useCallback((n)=>{setNotif(n);setTimeout(()=>setNotif(null),5500)},[]);
+
+  const NAV=[
+    {id:'home',label:'Home'},
+    {id:'services',label:'Services'},
+    {id:'gallery',label:'Gallery'},
+    {id:'booking',label:'Book Now'},
+    {id:'support',label:'Support'},
+  ];
+
+  return(
+    <>
+      {/* NAVBAR */}
+      <nav className={`navbar ${scrolled||page!=='home'?'scrolled':'transparent'}`}>
+        <div className="nav-logo" onClick={()=>navigate('home')}>
+          Kisukuti
+          <span>TENTS</span>
+        </div>
+        <div className="nav-links">
+          {NAV.map(n=>(
+            <button key={n.id} className={`nav-link${page===n.id?' active':''}`} onClick={()=>navigate(n.id)}>{n.label}</button>
+          ))}
+          <button className="nav-link" onClick={()=>navigate('auth')} style={{opacity:0.75}}>Sign In</button>
+          <button className="nav-cta" onClick={()=>navigate('booking')}>Book Now</button>
+        </div>
+        <div className="hamburger" onClick={()=>setMobileOpen(true)}>
+          <span/><span/><span/>
+        </div>
+      </nav>
+
+      {/* MOBILE MENU */}
+      {mobileOpen&&(
+        <div className="mobile-menu">
+          <button className="mobile-close" onClick={()=>setMobileOpen(false)}>✕</button>
+          {NAV.map(n=>(
+            <button key={n.id} className="mobile-nav-link" onClick={()=>navigate(n.id)}>{n.label}</button>
+          ))}
+          <button className="mobile-nav-link" onClick={()=>navigate('auth')}>Sign In</button>
+          <button className="btn-primary" style={{marginTop:20}} onClick={()=>navigate('booking')}>Book Now</button>
+        </div>
+      )}
+
+      {/* PAGES */}
+      <main>
+        {page==='home'&&<HomePage setPage={navigate} setSelectedService={setSelectedService} showNotif={showNotif}/>}
+        {page==='services'&&<ServicesPage setPage={navigate} setSelectedService={setSelectedService}/>}
+        {page==='gallery'&&<GalleryPage/>}
+        {page==='booking'&&<BookingPage selectedService={selectedService} setSelectedService={setSelectedService} showNotif={showNotif}/>}
+        {page==='auth'&&<AuthPage/>}
+        {page==='support'&&<SupportPage/>}
+      </main>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <div className="footer-grid">
+          <div>
+            <div className="footer-brand">Kisukuti Tents</div>
+            <div className="footer-tagline">Kitui County's premier outdoor event experience — where heritage meets elegance under the open sky.</div>
+            <div className="social-links">
+              {['📘','📸','🐦','▶️'].map((s,i)=><div key={i} className="social-link">{s}</div>)}
+            </div>
+          </div>
+          <div>
+            <div className="footer-heading">Quick Links</div>
+            <ul className="footer-links">
+              {['Home','Services','Gallery','Book Now','Support','Sign In'].map(l=>(
+                <li key={l} className="footer-link" onClick={()=>navigate(l.toLowerCase().replace(' ','').replace('signin','auth').replace('booknow','booking'))}>{l}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="footer-heading">Services</div>
+            <ul className="footer-links">
+              {SERVICES.map(s=><li key={s.id} className="footer-link" onClick={()=>navigate('services')}>{s.name}</li>)}
+            </ul>
+          </div>
+          <div>
+            <div className="footer-heading">Contact</div>
+            <ul className="footer-links">
+              <li style={{padding:'6px 0',fontSize:'0.88rem',color:'var(--gold)'}}>📞 0746 990 200</li>
+              <li style={{padding:'6px 0',fontSize:'0.88rem',color:'var(--gold)'}}>📞 0118 252 523</li>
+              <li style={{padding:'6px 0',fontSize:'0.88rem'}}>📍 Kitui Town, near Kalundu</li>
+              <li style={{padding:'6px 0',fontSize:'0.88rem'}}>🕐 Mon–Sat · 8am–6pm</li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 Kisukuti Tents. All rights reserved.</span>
+          <span>Built with ❤️ in Kitui County, Kenya</span>
+        </div>
+      </footer>
+
+      {/* NOTIFICATION */}
+      {notif&&<Notification notif={notif} onClose={()=>setNotif(null)}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
